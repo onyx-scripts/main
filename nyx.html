@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1b2f3a">
 <title>Nyx 0.6 — Onyx</title>
 <meta name="description" content="Nyx 0.6 is the assistant inside Onyx. Runs directly in your Roblox environment with Low, High and Ultra effort modes.">
@@ -227,25 +227,39 @@ td.n{font-weight:600}td.o{color:var(--soft)}
 .honest h3{font-size:17px;font-weight:600;letter-spacing:-.02em}
 .honest p{color:var(--soft);font-size:16px;margin-top:5px;text-wrap:pretty}
 
-@media(max-width:900px){
+@media(max-width:980px){
   .picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:900px){
   .facts{grid-template-columns:1fr}
 }
+@media(pointer:coarse),(max-width:980px){
+  .feed{overscroll-behavior-y:auto}
+  .picks button,.tabs>*,.bar .send,.seg-mini button,.slider-wrap{min-height:44px}
+  .bar .send{width:44px}
+  .pill-btn{height:40px;border-radius:20px}
+  .thoughts-btn{height:36px;border-radius:18px}
+}
+@media(max-height:500px){
+  .feed{height:clamp(148px,48vh,230px)}
+  .pop{max-height:calc(100vh - 100px);overflow-y:auto}
+}
+.tip{max-width:calc(100% - 20px);overflow-wrap:anywhere}
 @media(max-width:680px){
   .picks{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px 11px 12px}
   .chat{border-radius:27px;width:calc(100% - 20px)}
   .chat:before{border-radius:27px}
   .chat .top{height:56px;padding:0 11px}
   .tabs>*{font-size:13.5px;gap:7px}
-  .feed{padding:20px 16px;height:300px}
-  .nyx{grid-template-columns:46px 1fr;gap:4px 10px}
+  .feed{padding:20px 16px;height:clamp(150px,40vh,300px)}
+  .nyx{grid-template-columns:46px minmax(0,1fr);gap:4px 10px;overflow-wrap:anywhere}
   .nyx .face img{width:60px}
-  .picks button{padding:0 8px;font-size:13.5px}
+  .picks button{padding:4px 6px;font-size:13.5px;line-height:1.25;white-space:normal}
   .composer-wrap{margin:0 11px}
-  .bar{padding:6px 6px 6px 14px;flex-wrap:wrap}
-  .bar-main{min-width:120px}
+  .bar{padding:6px 8px;border-radius:24px;gap:6px}
+  .bar-main{padding-left:6px}
   .pill-btn{padding:0 9px;font-size:12.5px}
-  .pop{right:0;left:0;width:auto}
+  .pop{right:0;left:0;width:auto;max-width:340px;margin-inline:auto}
   .ledger .head{display:none}
   .ledger .row{grid-template-columns:1fr;gap:12px;padding:22px 0}
   .ledger .a{display:grid;grid-template-columns:64px 1fr}
@@ -261,6 +275,28 @@ td.n{font-weight:600}td.o{color:var(--soft)}
   .bars .name{padding:0}
   .one .bars{padding:8px 0}
 }
+@media(max-width:540px){
+  .bar{display:grid;grid-template-columns:minmax(0,1fr) 44px;row-gap:2px}
+  .bar-main{grid-column:1/-1}
+  .bar-tools{min-width:0}
+  .bar .send{height:44px}
+  .pop{max-height:calc(100vh - 136px);overflow-y:auto}
+  /* Group each skill with its four values so the newest score stays visible. */
+  .scroller table,.scroller thead,.scroller tbody{display:block}
+  .scroller tr{display:grid;grid-template-columns:28% repeat(3,minmax(0,1fr))}
+  .scroller th,.scroller td{padding:0 0 11px;font-size:clamp(12px,3.55vw,15px);border:0}
+  .scroller thead th:first-child{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .scroller tbody th{grid-column:1/-1;border-top:1px solid var(--line);font-size:15px;font-weight:500;padding:10px 0 4px}
+  .scroller tr>:nth-child(2){text-align:left}
+}
+@media(max-width:380px){
+  .composer-wrap{margin-inline:7px}
+  .pill-btn{padding:0 7px;gap:4px}
+  .picks button{gap:4px;font-size:12.5px}
+  .feed{padding-inline:10px}
+  .thoughts-btn{padding-inline:6px;font-size:12px;gap:4px}
+}
+@media(max-width:340px){.pill-btn svg,.picks svg{display:none}}
 @media(max-width:480px){.facts div{padding-bottom:20px}.scores{gap:18px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
@@ -422,7 +458,7 @@ td.n{font-weight:600}td.o{color:var(--soft)}
         <div class="axis" aria-hidden="true"><div><i style="left:0">0</i><i style="left:25%">25</i><i style="left:50%">50</i><i style="left:75%">75</i><i style="left:100%">100%</i></div></div>
         <div class="bars" data-tip="435 of 700 right (62.1%)|3.6M brain · 4.0 ms on CPU"><div class="name">0.6 Low<small>Fastest · 4.0 ms</small></div><div class="track"><div class="b" style="--v:62.1"><em>62%</em></div></div></div><div class="bars" data-tip="443 of 700 right (63.3%)|3.6M + 13M router · 4.8 ms on CPU"><div class="name">0.6 Auto<small>Balanced · 4.8 ms</small></div><div class="track"><div class="b" style="--v:63.3"><em>63%</em></div></div></div><div class="bars all" data-tip="452 of 700 right (64.6%)|109M local brain · 74.1% on open test"><div class="name">0.6 High<small>Smartest · 25.3 ms</small></div><div class="track"><div class="b n" style="--v:64.6"><em>65%</em></div></div></div><div class="bars est-row" data-tip="Expected ~70%*|20M + 150M router · val 88.13%"><div class="name">0.7* Auto<small>Expected · 20M</small></div><div class="track"><div class="b est" style="--v:70.0"><em>~70%*</em></div></div></div><div class="bars est-row" data-tip="Expected ~75%*|151.4M + Deep Think · val 88.38%"><div class="name">0.7* Ultra<small>Expected · 151.4M</small></div><div class="track"><div class="b est" style="--v:75.0"><em>~75%*</em></div></div></div>
       </div>
-      <p class="est-foot">* Expected while 0.7 finishes training. Hover any bar for exact counts.</p>
+      <p class="est-foot">* Expected while 0.7 finishes training. Tap or hover over a bar for details.</p>
     </figure>
 
     <figure class="fig">
@@ -706,12 +742,25 @@ let full=false;
 more.onclick=()=>{full=!full;document.querySelectorAll('[data-more]').forEach(r=>r.hidden=!full);more.setAttribute('aria-expanded',full);more.textContent=full?'Show fewer skills':'Show all 23 skills'};
 astable.onclick=()=>{const t=table.hidden;table.hidden=!t;skills.hidden=more.hidden=t;astable.setAttribute('aria-pressed',t);astable.textContent=t?'Show as a chart':'Show as a table'};
 const tip=$('#tip');
+let tappedRow=null;
+function hideTip(){tip.hidden=true;tappedRow=null}
 document.querySelectorAll('.bars[data-tip]').forEach(r=>{
   const show=e=>{const [a,b]=r.dataset.tip.split('|');tip.replaceChildren(el('b','',a),el('br'),document.createTextNode(b||''));tip.hidden=false;
-    const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(innerWidth-w-10,e.clientX+16)+'px';tip.style.top=(e.clientY-h-14<8?e.clientY+18:e.clientY-h-14)+'px'};
-  r.addEventListener('pointermove',show);r.addEventListener('pointerdown',show);r.addEventListener('pointerleave',()=>tip.hidden=true);
+    const w=tip.offsetWidth,h=tip.offsetHeight;
+    tip.style.left=Math.max(10,Math.min(document.documentElement.clientWidth-w-10,e.clientX+16))+'px';
+    tip.style.top=Math.max(8,Math.min(innerHeight-h-8,e.clientY-h-14<8?e.clientY+18:e.clientY-h-14))+'px';
+  };
+  r.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!tappedRow)show(e)});
+  r.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!tappedRow)hideTip()});
+  r.addEventListener('click',e=>{
+    if(tappedRow===r)return hideTip();
+    tappedRow=r;show(e);
+  });
 });
-addEventListener('scroll',()=>tip.hidden=true,{passive:true});
+document.addEventListener('pointerdown',e=>{if(!tappedRow?.contains(e.target))hideTip()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
+addEventListener('scroll',hideTip,{passive:true});
+addEventListener('resize',hideTip);
 </script>
 <style>
 /* The artwork belongs to the header. Its last rows are solid page colour. */
